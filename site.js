@@ -143,7 +143,7 @@ function cnt(){return CART.reduce(function(a,x){return a+(x.gift?0:x.qty)},0)}fu
 function sub(){return CART.reduce(function(a,x){return a+(x.gift?0:x.price*x.qty)},0)}
 function disc(){var n=ecnt(),d=0;TIERS.forEach(function(t){if(n>=t[0])d=t[1]});return d}
 function nxt(){var t=sub();return t<FS?{k:1,g:false,v:0,fs:FS-t}:null}
-function nextT(){var x=nxt();return x?'➕ زيد '+fm(x.fs)+' وخوذ التوصيل مجاني 🚚':'🚚 راك ربحت التوصيل المجاني!'}function ui(){var nb=document.getElementById('navbar'),w=document.createElement('div');w.id='zs';
+function nextT(){var x=nxt();return x?'🚚 التوصيل مجاني للطلبيات اللي فوق '+fm(FS)+'<br>مجموع طلبياتك لحد الآن: <b>'+fm(sub())+'</b>':'🎉 مجموع طلبياتك: <b>'+fm(sub())+'</b> – التوصيل مجاني'}function ui(){var nb=document.getElementById('navbar'),w=document.createElement('div');w.id='zs';
 w.innerHTML='<div id="zs-top"><div id="zs-ch">'+G.map(function(g){return'<button data-g="'+esc(g[0])+'"'+(g[0]==CF?' class="on"':'')+'>'+g[1]+'</button>'}).join('')+'</div><div id="zs-bar"></div></div><div id="zs-g"><div id="zs-more">⏳</div></div>';
 var mc=document.querySelector('.main-content');(mc&&mc.parentNode?mc.parentNode.insertBefore(w,mc):document.body.appendChild(w));
 function top(){var s0=document.querySelector('.navbar-spacer-mobile');if(nb&&s0&&s0.offsetHeight)s0.style.height=nb.offsetHeight+'px';var h=nb&&getComputedStyle(nb).position.match(/fixed|sticky/)?nb.offsetHeight:0;$('zs-top').style.top=h+'px';var sp=document.querySelector('.navbar-spacer-mobile,.navbar-spacer');w.style.paddingTop=(nb&&getComputedStyle(nb).position=='fixed'&&!(sp&&sp.offsetHeight)?nb.offsetHeight:0)+'px'}top();setTimeout(top,500);
